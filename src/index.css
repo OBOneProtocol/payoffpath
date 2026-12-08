@@ -1,0 +1,97 @@
+:root {
+  --bg: #f7f8fb;
+  --surface: #ffffff;
+  --text: #1a1d29;
+  --text-muted: #5b6072;
+  --border: #e2e4ea;
+  --accent: #2f6feb;
+  --accent-contrast: #ffffff;
+  --success-bg: #e6f4ea;
+  --success-text: #1e6b34;
+  --warning-bg: #fff4e5;
+  --warning-text: #8a5300;
+  --danger-text: #b3261e;
+  --chart-grid: #e2e4ea;
+  --chart-axis: #5b6072;
+  --focus-ring: #2f6feb;
+  --radius: 12px;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  color-scheme: light dark;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12131a;
+    --surface: #1b1d27;
+    --text: #eef0f5;
+    --text-muted: #a4a9ba;
+    --border: #2c2f3d;
+    --accent: #6d9bff;
+    --accent-contrast: #0b0d14;
+    --success-bg: #123321;
+    --success-text: #6fd694;
+    --warning-bg: #3a2a10;
+    --warning-text: #ffc266;
+    --danger-text: #ff8a80;
+    --chart-grid: #2c2f3d;
+    --chart-axis: #a4a9ba;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  margin: 0 0 0.4em;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Visible, accessible focus ring for keyboard navigation everywhere. */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
