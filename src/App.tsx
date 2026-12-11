@@ -1,5 +1,6 @@
 import { lazy, Suspense, useMemo, useState } from "react";
 import "./App.css";
+import { BackupControl } from "./components/BackupControl";
 import { BalanceTransferCalculator } from "./components/BalanceTransferCalculator";
 import { DebtManager } from "./components/DebtManager";
 import { Disclaimer } from "./components/Disclaimer";
@@ -13,64 +14,16 @@ import { sampleDebts, sampleSubscriptions } from "./data/sampleDebts";
 import { splitMonthlyAllocation } from "./engine/monthlyAllocation";
 import { simulatePayoff } from "./engine/payoff";
 import type { Debt, PayoffStrategy } from "./engine/types";
+import { isAmountInRange, isDebtArray, isSubscriptionArray } from "./storage/backup";
 import { clearStoredData, useLocalStorageState } from "./hooks/useLocalStorageState";
 import { formatCurrencyPrecise } from "./utils/format";
-import { MAX_AMOUNT, MAX_APR } from "./utils/limits";
 
 // Recharts is the heaviest dependency in the bundle; load it only once a
 // visitor actually has debts to chart, instead of in the initial bundle.
 const PayoffChart = lazy(() => import("./components/PayoffChart").then((m) => ({ default: m.PayoffChart })));
 
-// Shape guards for localStorage content: if a value was corrupted or
-// manually edited outside the app, fall back to a safe default instead of
-// trusting an unexpected shape.
-function isDebtArray(value: unknown): value is Debt[] {
-  return (
-    Array.isArray(value) &&
-    value.every(
-      (d) =>
-        d &&
-        typeof d === "object" &&
-        typeof (d as Debt).id === "string" &&
-        typeof (d as Debt).name === "string" &&
-        (d as Debt).name.trim().length > 0 &&
-        Number.isFinite((d as Debt).balance) &&
-        (d as Debt).balance >= 0 &&
-        (d as Debt).balance <= MAX_AMOUNT &&
-        Number.isFinite((d as Debt).apr) &&
-        (d as Debt).apr >= 0 &&
-        (d as Debt).apr <= MAX_APR &&
-        Number.isFinite((d as Debt).minPayment) &&
-        (d as Debt).minPayment > 0 &&
-        (d as Debt).minPayment <= MAX_AMOUNT
-    )
-  );
-}
-
-function isSubscriptionArray(value: unknown): value is Subscription[] {
-  return (
-    Array.isArray(value) &&
-    value.every(
-      (s) =>
-        s &&
-        typeof s === "object" &&
-        typeof (s as Subscription).id === "string" &&
-        typeof (s as Subscription).name === "string" &&
-        (s as Subscription).name.trim().length > 0 &&
-        Number.isFinite((s as Subscription).monthlyCost) &&
-        (s as Subscription).monthlyCost > 0 &&
-        (s as Subscription).monthlyCost <= MAX_AMOUNT &&
-        typeof (s as Subscription).cancelled === "boolean"
-    )
-  );
-}
-
 function isPayoffStrategy(value: unknown): value is PayoffStrategy {
   return value === "avalanche" || value === "snowball";
-}
-
-function isAmountInRange(value: unknown): value is number {
-  return typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= MAX_AMOUNT;
 }
 
 interface PlannerProps {
@@ -121,6 +74,13 @@ function Planner({ onDeleteAllData, dataDeleted }: PlannerProps) {
   function loadSampleData() {
     setDemoSubscriptions(sampleSubscriptions.map((subscription) => ({ ...subscription })));
     setIsDemo(true);
+  }
+
+  function importBackup(data: { debts: Debt[]; subscriptions: Subscription[]; manualExtra: number }) {
+    setDebts(data.debts);
+    setSubscriptions(data.subscriptions);
+    setManualExtra(data.manualExtra);
+    setIsDemo(data.debts.length === 0 && data.subscriptions.length === 0);
   }
 
   function startFresh() {
@@ -265,7 +225,9 @@ function Planner({ onDeleteAllData, dataDeleted }: PlannerProps) {
 
       <BalanceTransferCalculator />
 
-      <Disclaimer onDeleteAllData={onDeleteAllData} />
+      <Disclaimer onDeleteAllData={onDeleteAllData}>
+        <BackupControl current={{ debts, subscriptions, manualExtra }} onImport={importBackup} />
+      </Disclaimer>
     </div>
   );
 }

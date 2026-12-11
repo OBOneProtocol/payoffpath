@@ -1,10 +1,12 @@
+import type { ReactNode } from "react";
 import { DeleteDataControl } from "./DeleteDataControl";
 
 interface DisclaimerProps {
   onDeleteAllData: () => void;
+  children?: ReactNode;
 }
 
-export function Disclaimer({ onDeleteAllData }: DisclaimerProps) {
+export function Disclaimer({ onDeleteAllData, children }: DisclaimerProps) {
   return (
     <footer className="disclaimer" role="contentinfo">
       <p>
@@ -22,6 +24,7 @@ export function Disclaimer({ onDeleteAllData }: DisclaimerProps) {
         <strong>No warranty.</strong> PayoffPath is provided as is, without warranty of any kind.
         Check the numbers before you act on them.
       </p>
+      {children}
       <DeleteDataControl onDelete={onDeleteAllData} />
     </footer>
   );
