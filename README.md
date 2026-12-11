@@ -67,7 +67,7 @@ React, TypeScript and Vite, with Recharts loaded lazily for the chart.
 
 ## Accessibility
 
-The target is WCAG 2.1 AA: keyboard navigation with visible focus, labelled form fields and landmarks, `aria-live` updates for recalculated results, and a text summary alongside the chart.
+The target is WCAG 2.1 AA: keyboard navigation with visible focus, labelled form fields and landmarks, `aria-live` updates for recalculated results, and a text summary alongside the chart. An automated axe check (`vitest-axe`) runs in the test suite on the main screens; it can't judge color contrast or screen-reader behavior, so those haven't been verified automatically.
 
 ## Roadmap
 
