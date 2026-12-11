@@ -14,12 +14,13 @@ PayoffPath does the planning part of paying down debt and nothing else. It model
 - **Negotiation scripts.** Plain-text drafts for asking a card issuer for a lower APR. You make the call yourself.
 - **Balance transfer check.** Whether a transfer fee is covered by the interest saved, before you apply.
 - **Plain disclaimer.** The footer says what the app is and isn't: not financial, legal or tax advice, everything runs in the browser, and no warranty.
+- **Export and import.** Save your debts, subscriptions and extra payment to a JSON file and load it back later. The file never leaves your device.
 - **Delete my data.** One control clears everything the app saved, after a confirmation.
 - **Sample data.** The planner opens on invented sample debts and subscriptions. "Load sample data" brings them back at any time; it is shown, never saved, and leaves your own numbers alone.
 
 ## Status
 
-Working web app. The payoff engine, the UI and the checks above are built, and CI runs lint, typecheck, tests, build and `npm audit` on every push. No production deployment is configured in this repo.
+Working web app. The payoff engine, the UI and the checks above are built, and CI runs lint, typecheck, tests, build and `npm audit` on every push and pull request to `main`. A hosted demo is built from `main` by `.github/workflows/pages.yml`: https://oboneprotocol.github.io/payoffpath/ (available once GitHub Pages is enabled for the repo).
 
 ## How projections work
 
