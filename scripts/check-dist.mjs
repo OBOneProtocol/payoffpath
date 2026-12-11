@@ -98,11 +98,28 @@ for (const file of files) {
   }
 }
 
+const BASE_PATH = "/payoffpath/";
+
 const indexHtml = files.find((file) => relative(distDir, file) === "index.html");
 if (!indexHtml) {
   findings.push("index.html: missing");
-} else if (!/connect-src (?:'none'|&#39;none&#39;)/.test(readFileSync(indexHtml, "utf8"))) {
-  findings.push("index.html: Content-Security-Policy with connect-src 'none' is missing");
+} else {
+  const html = readFileSync(indexHtml, "utf8");
+  const csp = html.match(/<meta\b[^>]*http-equiv\s*=\s*["']Content-Security-Policy["'][^>]*>/i);
+  if (!csp) {
+    findings.push("index.html: Content-Security-Policy meta tag is missing");
+  } else if (!/connect-src (?:'none'|&#39;none&#39;)/.test(csp[0])) {
+    findings.push("index.html: Content-Security-Policy with connect-src 'none' is missing");
+  }
+
+  // The hosted build lives under /payoffpath/, so root-relative asset paths
+  // that skip the prefix would 404 there.
+  for (const match of html.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/gi)) {
+    const target = match[1];
+    if (target.startsWith("/") && !target.startsWith("//") && !target.startsWith(BASE_PATH)) {
+      findings.push(`index.html: asset path ${target} does not start with ${BASE_PATH}`);
+    }
+  }
 }
 
 if (findings.length > 0) {

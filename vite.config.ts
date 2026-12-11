@@ -53,7 +53,11 @@ const chunkGroups = [
 ]
 
 // https://vite.dev/config/
-export default defineConfig({
+//
+// The production build is served from https://<user>.github.io/payoffpath/, so
+// asset URLs need that prefix there. The dev server stays at '/'.
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/payoffpath/' : '/',
   plugins: [react(), cspMeta()],
   build: {
     rolldownOptions: {
@@ -67,4 +71,4 @@ export default defineConfig({
     setupFiles: './src/setupTests.ts',
     globals: true,
   },
-})
+}))

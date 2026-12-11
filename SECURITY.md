@@ -9,6 +9,9 @@ no database, and no analytics or telemetry of any kind.
   automatically to this browser's `localStorage`, on your own device only.
   The "Delete all my data" button at the bottom of the page removes every
   PayoffPath key from that storage.
+- The hosted demo shares the `github.io` origin (and so `localStorage`) with
+  other sites under the same account. Every PayoffPath key is prefixed
+  `payoffpath:`, and "Delete all my data" only touches keys with that prefix.
 - Nothing you type is transmitted to any server, third party, or the
   project maintainers. Clearing your browser storage permanently deletes
   your data — there is no copy anywhere else.
