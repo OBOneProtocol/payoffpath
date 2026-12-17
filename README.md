@@ -77,3 +77,5 @@ A local-only helper that reads statement files (PDF or CSV) on your machine to f
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+Built by Jesse Obymako. More of my work: [oboneprotocol.github.io](https://oboneprotocol.github.io/).
